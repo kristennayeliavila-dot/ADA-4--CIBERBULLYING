@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>CIBERBULLYING</title>
+	<link rel="icon" href="img/icon.png">
+	<link rel="stylesheet" type="text/css" href="css/estilo.css">
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<header>
+	<h1>CIBERBULLYING</h1>
+<div class="menu-icon" onclick="toggleMenu()">&#9776;
+	
+</div>
+	<nav id="navMenu">
+	<ul>
+		<li><a href="index.html">Inicio</a></li>
+		<li><a href="problema.html">Problema</a></li>
+		<li><a href="datos.html">Datos y contexto</a></li>
+		<li><a href="solucion.html">Propuesta de solucion y concentizacion</a></li>
+		<li><a href="recursos.html">Recursos</a></li>
+		<li><a href="contacto.html">Contacto</a></li>
+	</ul>	
+	</nav>
+</header>
+<!--Agregando un slider-->
+<section class="slider">
+	<div class="slides">
+		<div class="slide"><img src="img/banner1.png" alt=""></div>
+		<div class="slide"><img src="img/banner2.png" alt=""></div>
+		<div class="slide"><img src="img/banner3.png" alt=""></div>
+	</div>
+</section>
+</section>
+<!--Terminando el slider-->
+<div class="container">
+    <div class="main-content"> <div class="info-section">
+            <div class="info-text">
+                <h2>Problema</h2>
+                <p> El problema central del ciberbullying es que rompe las barreras del espacio y el tiempo, convirtiendo el acoso en algo omnipresente y, a menudo, permanente. No es solo "una pelea en internet"; es una situación que afecta profundamente la salud mental y la seguridad de las personas.</p>
+
+<p>1. El "Efecto de Desinhibición Online"</p>
+	<p>Cuando alguien acosa detrás de una pantalla, no ve la reacción física de la víctima (lágrimas, miedo, dolor). Esto causa que el agresor pierda la empatía y sea mucho más cruel de lo que sería en persona. Se siente protegido por el anonimato o la distancia.</p>
+
+<p>2. No hay lugar seguro</p>
+<p>En el acoso escolar tradicional, el hogar era un refugio. Con el ciberbullying, el ataque llega al teléfono que tienes en el bolsillo o en la mesita de noche. La víctima siente que no tiene escapatoria, lo que genera niveles de estrés y ansiedad constantes.</p>
+
+<p>3. La viralidad y la "mancha" pública</p>
+<p>Un insulto en el patio de la escuela lo escuchan diez personas. Un post humillante en redes sociales puede ser visto, compartido y comentado por miles de personas en minutos. </p>
+	<p>Además: 
+		<p>-Es difícil de borrar (permanencia).</p>
+
+<p>-Afecta la reputación digital a largo plazo (futuros empleos o estudios).</p>
+
+<P>4. Consecuencias psicológicas graves</P>
+<p>-El impacto no es "virtual", es real. El ciberbullying está directamente vinculado a:</p>
+
+<p>-Baja autoestima extrema.</p>
+
+<p>-Aislamiento social.</p>
+
+<P>-Bajo rendimiento académico.</P>
+
+<P>-En casos severos, depresión profunda e ideación suicida.</P>
+
+                <p>Aproximadamente 22 millones de menores de edad emplean estas tecnologías en nuestro país; lamentablemente, lo anterior ha permitido abrir la puerta a nuevas amenazas (Salmerón, Campillo y Casas, 2013) que vinculan a los niños o jóvenes adolescentes con las TICs, entre las que destacan la pornografía infantil, el grooming o abuso sexual de un adulto hacia un niño y el ciberbullying o acoso mediante el uso de recursos digitales, siendo este último un problema que en nuestro país apenas ha cobrado cierto grado de importancia y preocupación.</p>
+
+
+<p>De acuerdo con la UNAM, “las tecnologías de la información y comunicación, conocidas como TICs, son tan demandadas en nuestros días que, de acuerdo a la Asociación Mexicana de Internet, más de 65 millones de usuarios mexicanos es decir, el 59% de la población total acceden a internet, el 77% lo hace a través de smartphones y el 79% lo emplea para ingresar a redes sociales. Cabe mencionar que, de estos 65 millones, más de un tercio son menores de edad”.</p>
+            </div>
+            <div class="info-image">
+                <img src="img/ciber3.png" alt="imagen representativa">
+            </div>
+        </div>
+    </div>
+</div>
+	<footer>
+		<p>Derechos de autor &copy; 2026 - CIBERBULLYING</p>
+	</footer>
+	<script>
+	function toggleMenu(){
+		const nav = document.querySelector("nav");
+		nav.classList.toggle("responsive");
+	}
+
+	const links = document.querySelectorAll("nav ul li a");
+	links.forEach(link => {
+		link.addEventListener("click", function(){
+			links.forEach(l => l.classList.remove("active"));
+			this.classList.add("active");
+			document.querySelector("nav").classList.remove("responsive");
+		});
+	});
+
+	/* SLIDER AUTOMÁTICO */
+	const slides = document.querySelector(".slides");
+	if(slides){
+		let index=0;
+		const totalSlides=document.querySelectorAll(".slide").length;
+		setInterval(()=>{
+			index=(index+1)%totalSlides;
+			slides.style.transform=`translateX(-${index*100}%)`;
+		},3000);
+	}
+</script>
+</body>
+</html>

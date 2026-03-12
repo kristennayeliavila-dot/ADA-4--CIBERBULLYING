@@ -1,0 +1,312 @@
+:root {
+    --bg: #ffffff;
+    --text: #111111;
+    --gray-light: #f5f5f7;
+    --gray-dark: #86868b;
+    --accent: #0071e3; /* Azul Apple */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* HEADER - Minimalismo Absoluto */
+header {
+    height: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 5%;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: saturate(180%) blur(20px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+header h1 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+/* MENÚ PC */
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 0.85rem;
+    font-weight: 500;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+}
+
+nav ul li a:hover, nav ul li a.active {
+    opacity: 1;
+}
+
+/* MENÚ MÓVIL (ARREGLADO) */
+.menu-icon {
+    display: none;
+    cursor: pointer;
+    font-size: 1.5rem;
+    z-index: 2000;
+}
+
+/* CONTENEDOR DEL SLIDER */
+.slider {
+    width: 100%;
+    height: 60vh; /* Altura adaptable al dispositivo */
+    min-height: 300px;
+    overflow: hidden;
+    position: relative;
+    background-color: #f5f5f7;
+}
+
+/* CONTENEDOR DE LAS IMÁGENES */
+.slides {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    /* La transición suave es clave para el look minimalista */
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* CADA SLIDE INDIVIDUAL */
+.slide {
+    min-width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    /* Esto evita que la imagen se estire feo */
+    object-fit: cover; 
+    object-position: center;
+    display: block;
+}
+
+/* Overlay sutil para mejorar la estética (Opcional) */
+.slide::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.03); /* Un toque de contraste */
+}
+
+/* AJUSTE PARA MÓVILES */
+@media (max-width: 768px) {
+    .slider {
+        height: 40vh; /* Más pequeño en celulares para dejar ver el texto */
+    }
+}
+
+/* CONTENEDOR */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 20px;
+}
+
+.main-content {
+    margin-bottom: 60px;
+}
+
+.info-section h2 {
+    font-size: 3rem;
+    font-weight: 700;
+    letter-spacing: -1.5px;
+    margin-bottom: 24px;
+    line-height: 1.1;
+}
+
+.info-text p {
+    font-size: 1.2rem;
+    color: var(--gray-dark);
+    max-width: 700px;
+    margin-bottom: 30px;
+}
+
+.info-image img {
+    width: 100%;
+    border-radius: 12px;
+    margin-top: 40px;
+    text-align: center;
+}
+
+/* SIDEBAR INTEGRADO */
+.sidebar-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    border-top: 1px solid var(--gray-light);
+    padding-top: 40px;
+}
+
+/* AJUSTE DEL VIDEO */
+.video-container {
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--gray-light);
+    aspect-ratio: 16/9; /* Mantiene la forma de video */
+    position: relative; /* Importante para el posicionamiento del iframe */
+    width: 100%;
+}
+
+.video-container iframe, 
+.video-container video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.info-sidebar h3 {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--gray-dark);
+    margin-bottom: 20px;
+}
+
+.info-sidebar ul {
+    list-style: none;
+}
+
+.info-sidebar ul li {
+    font-size: 1rem;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--gray-light);
+}
+
+/* BOTONES SOCIALES */
+.floating-social {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    display: flex;
+    gap: 15px;
+}
+
+.floating-social a {
+    color: var(--text);
+    font-size: 1.2rem;
+    opacity: 0.5;
+    transition: 0.3s;
+}
+
+.floating-social a:hover { opacity: 1; }
+
+.contacto-section {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background-color: #f9f9f9;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.contacto-section h2 {
+    color: #333;
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #555;
+}
+
+.form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box; /* Evita que el padding desborde el ancho */
+}
+
+.btn-enviar {
+    width: 100%;
+    padding: 12px;
+    background-color: #007BFF;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background 0.3s ease;
+}
+
+.btn-enviar:hover {
+    background-color: #0056b3;
+}
+
+/* RESPONSIVIDAD */
+@media (max-width: 768px) {
+    .menu-icon { display: block; }
+
+    nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background: var(--bg);
+        display: none; /* Se activa con .responsive */
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 1500;
+    }
+
+    nav.responsive { display: flex; }
+
+    nav ul {
+        flex-direction: column;
+        gap: 40px;
+        text-align: center;
+    }
+
+    nav ul li a {
+        font-size: 2rem;
+        font-weight: 700;
+        opacity: 1;
+    }
+
+    .info-section h2 { font-size: 2.2rem; }
+}
+
+footer {
+    padding: 80px 20px;
+    text-align: center;
+    color: var(--gray-dark);
+    font-size: 0.8rem;
+}

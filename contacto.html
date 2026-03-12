@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>CIBERBULLYING</title>
+	<link rel="icon" href="img/icon.png">
+	<link rel="stylesheet" type="text/css" href="css/estilo.css">
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<header>
+	<h1>CIBERBULLYING</h1>
+<div class="menu-icon" onclick="toggleMenu()">&#9776;
+	
+</div>
+	<nav id="navMenu">
+	<ul>
+		<li><a href="index.html">Inicio</a></li>
+		<li><a href="problema.html">Problema</a></li>
+		<li><a href="datos.html">Datos y contexto</a></li>
+		<li><a href="solucion.html">Propuesta de solucion y concentizacion</a></li>
+		<li><a href="recursos.html">Recursos</a></li>
+		<li><a href="contacto.html">Contacto</a></li>
+	</ul>	
+	</nav>
+</header>
+<!--Agregando un slider-->
+<section class="slider">
+	<div class="slides">
+		<div class="slide"><img src="img/banner1.png" alt=""></div>
+		<div class="slide"><img src="img/banner2.png" alt=""></div>
+		<div class="slide"><img src="img/banner3.png" alt=""></div>
+	</div>
+</section>
+</section>
+<!--Terminando el slider-->
+<section class="contacto-section">
+    <h2>Ponte en contacto</h2>
+    <p>¿Tienes dudas sobre el ciberbullying? Escríbenos.</p>
+    
+    <div class="form-container">
+        <form action="#" method="POST">
+            <div class="form-group">
+                <label for="nombre">Nombre completo</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Tu nombre..." required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Correo electrónico</label>
+                <input type="email" id="email" name="email" placeholder="correo@ejemplo.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="asunto">Asunto</label>
+                <select id="asunto" name="asunto">
+                    <option value="informacion">Solicitar información</option>
+                    <option value="ayuda">Necesito ayuda</option>
+                    <option value="reporte">Reportar un caso</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="mensaje">Mensaje</label>
+                <textarea id="mensaje" name="mensaje" rows="5" placeholder="Escribe aquí tu mensaje..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-enviar">Enviar Mensaje</button>
+        </form>
+    </div>
+    <section class="ayuda-urgente" style="background-color: #fff3f3; border-left: 5px solid #ff4d4d; padding: 20px; margin: 20px 0; border-radius: 8px;">
+    <h2 style="color: #d93025; margin-top: 0;">🆘 ¿Necesitas ayuda inmediata?</h2>
+    <p>Si sientes que la situación se ha salido de control, no estás solo. Estas son las vías de apoyo:</p>
+    
+    <ul>
+        <li><strong>Habla con un adulto:</strong> Un profesor, tus padres o un consejero escolar.</li>
+        <li><strong>Policía Cibernética:</strong> Si hay amenazas de muerte, filtración de fotos íntimas o extorsión, es un delito. Llama al 088 (en México) o al número de emergencias de tu localidad.</li>
+        <li><strong>Guarda las pruebas:</strong> No borres los mensajes. Toma captura de pantalla de TODO (perfil del agresor, mensajes y fecha).</li>
+    </ul>
+
+    <div style="margin-top: 15px;">
+        <a href="https://www.gob.mx/policiafederal/articulos/conoces-la-unidad-de-ciberseguridad-de-la-policia-federal" target="_blank" style="background: #d93025; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-weight: bold; display: inline-block;">
+            Contactar Policía Cibernética
+        </a>
+    </div>
+</section>
+</section>
+	<footer>
+		<p>Derechos de autor &copy; 2026 - CIBERBULLYING</p>
+	</footer>
+	<script>
+	function toggleMenu(){
+		const nav = document.querySelector("nav");
+		nav.classList.toggle("responsive");
+	}
+
+	const links = document.querySelectorAll("nav ul li a");
+	links.forEach(link => {
+		link.addEventListener("click", function(){
+			links.forEach(l => l.classList.remove("active"));
+			this.classList.add("active");
+			document.querySelector("nav").classList.remove("responsive");
+		});
+	});
+
+	/* SLIDER AUTOMÁTICO */
+	const slides = document.querySelector(".slides");
+	if(slides){
+		let index=0;
+		const totalSlides=document.querySelectorAll(".slide").length;
+		setInterval(()=>{
+			index=(index+1)%totalSlides;
+			slides.style.transform=`translateX(-${index*100}%)`;
+		},3000);
+	}
+</script>
+</body>
+</html>
